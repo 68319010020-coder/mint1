@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Web Layout with Elegant Sidebar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #0f1115;
+            --bg-sidebar: #161920;
+            --bg-card: #1f232b;
+            --accent-gold: #d4af37;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #2a2f3a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Anuphan', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- LAYOUT STRUCTURE --- */
+        .main-container {
+            display: flex;
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* เนื้อหาหลัก (ฝั่งซ้าย) */
+        .content-area {
+            flex: 1;
+            padding: 40px;
+            border-right: 1px solid var(--border-color);
+        }
+
+        /* SIDEBAR (ฝั่งขวา - ดูหรูหราและเป็นระเบียบ) */
+        .sidebar {
+            width: 360px;
+            background-color: var(--bg-sidebar);
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            height: 100vh;
+            overflow-y: auto;
+            position: sticky;
+            top: 0;
+        }
+
+        /* ตกแต่ง Scrollbar ของ Sidebar */
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 10px;
+        }
+
+        /* --- SIDEBAR WIDGETS STYLE --- */
+        .widget {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        .widget:hover {
+            border-color: var(--accent-gold);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.05);
+        }
+
+        .widget-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 10px;
+        }
+
+        /* 1. ข่าวล่าสุด (Recent Posts) */
+        .news-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        .news-item:last-child { margin-bottom: 0; }
+        .news-img {
+            width: 65px;
+            height: 65px;
+            background: #2a2f3a;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+        }
+        .news-info h4 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 4px;
+            transition: color 0.2s;
+        }
+        .news-item:hover h4 { color: var(--accent-gold); }
+        .news-date { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* 2. หมวดหมู่ (Categories) */
+        .category-list { list-style: none; }
+        .category-item a {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 0;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            border-bottom: 1px dashed rgba(255,255,255,0.05);
+        }
+        .category-item a:hover {
+            color: var(--text-main);
+            padding-left: 5px;
+        }
+        .category-count {
+            background: rgba(214, 175, 55, 0.1);
+            color: var(--accent-gold);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* 3. ป้ายกำกับ (Tags) */
+        .tags-container { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tag-btn:hover, .tag-btn.active {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            border-color: var(--accent-gold);
+            font-weight: 500;
+        }
+
+        /* 4. สินค้ายอดนิยม (Popular Products) */
+        .product-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .product-item:last-child { border-bottom: none; }
+        .product-details { display: flex; align-items: center; gap: 12px; }
+        .product-rank { color: var(--accent-gold); font-weight: 600; font-size: 1.1rem; }
+        .product-name { font-size: 0.9rem; }
+        .product-price { color: var(--accent-gold); font-size: 0.9rem; font-weight: 500; }
+
+        /* 5. เมนูลัด (Quick Links) */
+        .quick-links { display: flex; flex-direction: column; gap: 10px; }
+        .link-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 8px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .link-btn:hover {
+            background: rgba(214, 175, 55, 0.05);
+            border-color: var(--accent-gold);
+            transform: translateX(3px);
+        }
+
+        /* 6. ปฏิทินจำลอง (Calendar) */
+        .calendar-mock {
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 13%);
+            gap: 4px;
+            justify-content: center;
+        }
+        .day-name { color: var(--text-muted); font-size: 0.75rem; padding-bottom: 5px; }
+        .day-num {
+            padding: 5px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .day-num:hover { background: rgba(255,255,255,0.1); }
+        .day-num.active { background: var(--accent-gold); color: var(--bg-primary); font-weight: 600; }
+
+        /* 7. ป้ายประชาสัมพันธ์ (Banner) */
+        .promo-banner {
+            background: linear-gradient(135deg, #1f232b 0%, #0f1115 100%);
+            border: 2px solid var(--accent-gold);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 25px 20px;
+        }
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(214,175,55,0.08) 0%, transparent 70%);
+        }
+        .promo-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+            display: block;
+        }
+        .promo-title { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.4rem; margin-bottom: 15px; }
+        .promo-btn {
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: opacity 0.2s;
+        }
+        .promo-btn:hover { opacity: 0.9; }
+
+        /* --- DEMO CONTENT AREA --- */
+        .content-placeholder h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+        }
+        .content-placeholder p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .alert-box {
+            background: rgba(214, 175, 55, 0.05);
+            border: 1px solid var(--accent-gold);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <div class="content-area">
+            <div class="content-placeholder">
+                <h1>Executive Dashboard & Insights</h1>
+                <p>ยินดีต้อนรับสู่ระบบจำลองส่วนหน้าเว็บระดับปริญญาตรี (Senior Project Sandbox) หน้าจอนี้แสดงสถาปัตยกรรมข้อมูลที่แยกส่วนเนื้อหาหลักและ Sidebar ออกจากกันอย่างชัดเจนตามมาตรฐาน UI/UX ระดับสากล</p>
+                <p>💡 <b>ทดลองใช้งาน:</b> ลองคลิกปุ่มต่างๆ ในแถบด้านข้าง (Sidebar) เพื่อดูการตอบสนองของระบบจำลองแบบ Real-time</p>
+                
+                <div class="alert-box" id="action-alert">
+                    <i class="fa-solid fa-circle-info"></i> <span id="alert-text">ระบบกำลังประมวลผลคำสั่ง...</span>
+                </div>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+
+            <div class="widget">
+                <div class="widget-title"><i class="fa-regular fa-newspaper"></i> ข่าวล่าสุด</div>
+                <a href="#" class="news-item" onclick="triggerAction('เปิดอ่านข่าว: ทิศทางเศรษฐกิจปี 2026')">
+                    <div class="news-img"><i class="fa-solid fa-chart-line fa-lg"></i></div>
+                    <div class="news-info">
+                        <h4>วิเคราะห์ทิศทางเศรษฐกิจดิจิทัลในปี 2026</h4>
+                        <div class="news-date">29 มิ.ย. 2026</div>
+                    </div>
+                </a>
+                <a href="#" class="news-item" onclick="triggerAction('เปิดอ่านข่าว: เปิดตัวนวัตกรรม AI สำหรับองค์กร')">
+                    <div class="news-img"><i class="fa-solid fa-microchip fa-lg"></i></div>
+                    <div class="news-info">
+                        <h4>เปิดตัวนวัตกรรม AI ยกระดับองค์กรยุคใหม่</h4>
+                        <div class="news-date">25 มิ.ย. 2026</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="widget">
+                <div class="widget-title"><i class="fa-solid fa-folder-open"></i> หมวดหมู่</div>
+                <ul class="category-list">
+                    <li class="category-item"><a href="#" onclick="triggerAction('เลือกหมวดหมู่: บทความวิชาการ')"><span>บทความวิชาการ</span><span class="category-count">12</span></a></li>
+                    <li class="category-item"><a href="#" onclick="triggerAction('เลือกหมวดหมู่: เทคโนโลยีอนาคต')"><span>เทคโนโลยีอนาคต</span><span class="category-count">8</span></a></li>
+                    <li class="category-item"><a href="#" onclick="triggerAction('เลือกหมวดหมู่: การบริหารจัดการ')"><span>การบริหารจัดการ</span><span class="category-count">15</span></a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <div class="widget-title"><i class="fa-solid fa-tags"></i> ป้ายกำกับ (Tags)</div>
+                <div class="tags-container">
+                    <button class="tag-btn" onclick="toggleTag(this, 'Research')">#Research</button>
+                    <button class="tag-btn" onclick="toggleTag(this, 'FinTech')">#FinTech</button>
+                    <button class="tag-btn" onclick="toggleTag(this, 'AI2026')">#AI2026</button>
+                    <button class="tag-btn" onclick="toggleTag(this, 'Business')">#Business</button>
+                </div>
+            </div>
+
+            <div class="widget">
+                <div class="widget-title"><i class="fa-solid fa-star"></i> สินค้ายอดนิยม</div>
+                <div class="product-item">
+                    <div class="product-details">
+                        <span class="product-rank">01</span>
+                        <span class="product-name">Premium Course PASS</span>
+                    </div>
+                    <span class="product-price">฿4,900</span>
+                </div>
+                <div class="product-item">
+                    <div class="product-details">
+                        <span class="product-rank">02</span>
+                        <span class="product-name">Executive Report 2026</span>
+                    </div>
+                    <span class="product-price">฿1,200</span>
+                </div>
+            </div>
+
+            <div class="widget">
+                <div class="widget-title"><i class="fa-solid fa-compass"></i> เมนูลัด</div>
+                <div class="quick-links">
+                    <a href="#" class="link-btn" onclick="triggerAction('ลิงก์ลัด: ไปยังระบบสารสนเทศนิสิต/นักศึกษา')">
+                        <i class="fa-solid fa-graduation-cap" style="color: var(--accent-gold);"></i> ระบบสารสนเทศ
+                    </a>
+                    <a href="#" class="link-btn" onclick="triggerAction('ลิงก์ลัด: ติดต่อผู้ดูแลระบบ')">
+                        <i class="fa-solid fa-headset" style="color: var(--accent-gold);"></i> ศูนย์ช่วยเหลือ & FAQ
+                    </a>
+                </div>
+            </div>
+
+            <div class="widget">
+                <div class="widget-title"><i class="fa-solid fa-calendar-days"></i> ปฏิทินกิจกรรม</div>
+                <div class="calendar-mock">
+                    <div class="calendar-header">
+                        <span>&lt;</span>
+                        <span>มิถุนายน 2026</span>
+                        <span>&gt;</span>
+                    </div>
+                    <div class="calendar-days">
+                        <span class="day-name">อา</span><span class="day-name">จ</span><span class="day-name">อ</span><span class="day-name">พ</span><span class="day-name">พฤ</span><span class="day-name">ศ</span><span class="day-name">ส</span>
+                        <span class="day-num">24</span><span class="day-num">25</span><span class="day-num">26</span><span class="day-num">27</span><span class="day-num">28</span><span class="day-num active" onclick="triggerAction('ดูปฏิทิน: วันจันทร์ที่ 29 มิ.ย. (วันปัจจุบัน)')">29</span><span class="day-num">30</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget promo-banner">
+                <span class="promo-tag">Exclusive Event</span>
+                <h3 class="promo-title">Annual Grand Symposium 2026</h3>
+                <button class="promo-btn" onclick="triggerAction('ลงทะเบียนเข้าร่วมงานสัมมนาประจำปีสำเร็จ!')">สำรองที่นั่งฟรี</button>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <script>
+        function triggerAction(message) {
+            const alertBox = document.getElementById('action-alert');
+            const alertText = document.getElementById('alert-text');
+            
+            alertBox.style.display = 'block';
+            alertText.innerHTML = `<b>Action Detected:</b> ${message}`;
+            
+            // เอฟเฟกต์ Fade-in แบบเนียนๆ
+            alertBox.style.opacity = 0;
+            setTimeout(() => { alertBox.style.opacity = 1; alertBox.style.transition = 'opacity 0.3s'; }, 10);
+        }
+
+        function toggleTag(element, tagName) {
+            element.classList.toggle('active');
+            triggerAction(`กรองข้อมูลด้วย Tag: #${tagName}`);
+        }
+    </script>
+</body>
+</html>
